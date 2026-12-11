@@ -19,14 +19,14 @@ never leave Oilgate Realty.
 npx wrangler deploy
 ```
 
-Preview: https://oilgate-realty-site.oilgaterealty.workers.dev (noindex).
+Owner-only preview (owner decision 2026-12-11): the public still sees the coming soon page on oilgaterealty.com. The `oilgate-realty-coming-soon` Worker passes a browser holding the private preview cookie to this Worker (service binding `SITE`). The key is in Oilgate keys (`oilgaterealty-preview-key.dpapi`); `?preview=off` clears the cookie. workers.dev is off.
 oilgaterealty.com and www are still served by the `oilgate-realty-coming-soon` Worker. Cutover means moving
 those two custom domains to this Worker (add `routes` with `custom_domain = true`), and only with the owner's go-ahead.
 
 ## Checks
 
 ```sh
-npx github:oilgaterealty/oilgate-design-check https://oilgate-realty-site.oilgaterealty.workers.dev/ --brand oilgate-realty
+npx github:oilgaterealty/oilgate-design-check https://oilgaterealty.com/ --header "Cookie: ogr_preview=<key>" --brand oilgate-realty
 ```
 
 Last run (2026-12-11): 37 pass, 3 fail, 3 manual.
