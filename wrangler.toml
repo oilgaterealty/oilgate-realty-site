@@ -1,0 +1,15 @@
+name = "oilgate-realty-site"
+main = "src/index.js"
+compatibility_date = "2026-12-01"
+account_id = "d89433a4f23085ae180ad50e3ad20812"
+workers_dev = true
+preview_urls = false
+
+# Custom domains (oilgaterealty.com, www) are added only at cutover,
+# after they are removed from the oilgate-realty-coming-soon Worker.
+
+[assets]
+directory = "./public"
+binding = "ASSETS"
+run_worker_first = true
+not_found_handling = "404-page"
